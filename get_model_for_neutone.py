@@ -20,7 +20,7 @@ def get_model_for_neutone(model_key: str, double_precision=True):
     }
 
     model = Phaser.load_from_checkpoint(checkpoint_paths[model_key], strict=False).model
-    model.sample_based = True
+    model.forward = model.forward_sample_based
     model.eval()
     if double_precision:
         model.double()
@@ -32,4 +32,16 @@ if __name__ == '__main__':
     parser.add_argument("--model_key", type=str, default="ss-a")
     args = parser.parse_args()
     model = get_model_for_neutone(model_key=args.model_key)
+
+    # testing code
+    # import torchaudio
+    # in_sig, sample_rate = torchaudio.load('audio_data/small_stone/input_dry.wav')
+    # out_sig, _ = model(in_sig.double())
+    #
+    # keys = ['ss-a', 'ss-b', 'ss-c', 'ss-d', 'ss-e', 'ss-f']
+    # for k in keys:
+    #     model = get_model_for_neutone(model_key=k)
+    #     out_sig, _ = model(in_sig.double())
+    #     torchaudio.save('audio_out/neutone_test/{}.wav'.format(k), out_sig.detach().float(), sample_rate)
+
     print(model)
