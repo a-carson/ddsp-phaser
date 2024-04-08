@@ -251,9 +251,12 @@ class Phaser(torch.nn.Module):
 
     def get_params(self):
         return {
-            "lfo_f0": (self.sample_rate / self.hop_size) * self.lfo.get_omega() / 2 / torch.pi ,
+            "lfo_f0": (self.sample_rate / self.hop_size)
+            * self.lfo.get_omega()
+            / 2
+            / torch.pi,
             "lfo_r": self.lfo.get_r(),
-            "lfo_phase": self.lfo.phi,
+            "lfo_phase": torch.angle(torch.view_as_complex(self.lfo.z0)),
             "lfo_max": self.max_d,
             "lfo_min": self.min_d,
             "dry_mix": self.g1.detach(),
