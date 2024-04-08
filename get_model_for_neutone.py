@@ -8,7 +8,7 @@ python3 get_model_for_neutone.py --model_key ss-a
 
 
 # forward function returns tuple of (audio_out, lfo)
-def get_model_for_neutone(model_key: str):
+def get_model_for_neutone(model_key: str, double_precision=True):
 
     checkpoint_paths = {
         'ss-a': 'checkpoints/ddsp-phaser-sample-based/ss-A/samples_g0ula05g/checkpoints/epoch=1999-val_loss_sample=0.0155.ckpt',
@@ -22,6 +22,8 @@ def get_model_for_neutone(model_key: str):
     model = Phaser.load_from_checkpoint(checkpoint_paths[model_key], strict=False).model
     model.sample_based = True
     model.eval()
+    if double_precision:
+        model.double()
     return model
 
 
